@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<title>Mapeamento CHA — 2ª Aplicação · Liderança e Coaching</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+html{color-scheme:only light;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background-color:#FFFFFF;color:#111111;min-height:100vh;}
+
+.prog-wrap{position:fixed;top:0;left:0;right:0;z-index:300;height:4px;background-color:#DDDDDD;}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0A4040,#7A4F00);transition:width .3s;}
+
+#form-view{max-width:700px;margin:0 auto;padding:0 20px 80px;background-color:#FFFFFF;}
+
+/* BADGE 2ª APLICAÇÃO */
+.aplicacao-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background-color:#0A4040;color:#FFFFFF;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;padding:6px 14px;border-radius:100px;
+  margin-bottom:14px;
+}
+.aplicacao-badge span{background-color:#E0F5F5;color:#0A4040;font-weight:700;padding:2px 8px;border-radius:100px;}
+
+.hero{padding:48px 0 32px;}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#7A4F00;margin-bottom:10px;display:block;}
+h1{font-family:'Merriweather',serif;font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.1;color:#111111;margin-bottom:12px;}
+h1 em{font-style:italic;color:#0A4040;font-weight:400;}
+.hero-desc{font-size:15px;color:#333333;line-height:1.75;max-width:560px;margin-bottom:16px;}
+.hero-aviso{
+  font-size:13px;color:#555555;line-height:1.65;
+  background-color:#F5F5F5;border-left:3px solid #0A4040;
+  padding:12px 16px;border-radius:0 8px 8px 0;
+  margin-bottom:20px;max-width:560px;
+}
+.cha-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.pill{padding:5px 14px;border-radius:100px;font-size:12px;font-weight:600;border:2px solid;}
+.pill.c{color:#7A4F00;border-color:#C8960A;background-color:#FFF8E6;}
+.pill.h{color:#0A4040;border-color:#2E9090;background-color:#E0F5F5;}
+.pill.a{color:#7A0E1A;border-color:#C04050;background-color:#FFF0F2;}
+
+.id-card{background-color:#F5F5F5;border:2px solid #CCCCCC;border-radius:12px;padding:24px;margin-bottom:28px;}
+.id-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#666666;margin-bottom:16px;}
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.f-label{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#333333;margin-bottom:5px;display:block;}
+input[type=text],select{width:100%;padding:10px 13px;background-color:#FFFFFF;border:2px solid #BBBBBB;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;color:#111111;outline:none;transition:border-color .2s;}
+input:focus,select:focus{border-color:#0A4040;}
+select option{background-color:#FFFFFF;color:#111111;}
+
+.sec-header{margin:40px 0 18px;}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.sec-tag::before{content:'';width:16px;height:2px;}
+.sec-tag.c{color:#7A4F00;} .sec-tag.c::before{background-color:#7A4F00;}
+.sec-tag.h{color:#0A4040;} .sec-tag.h::before{background-color:#0A4040;}
+.sec-tag.a{color:#7A0E1A;} .sec-tag.a::before{background-color:#7A0E1A;}
+.sec-title{font-family:'Merriweather',serif;font-size:22px;font-weight:700;color:#111111;margin-bottom:4px;}
+.sec-desc{font-size:13px;color:#444444;line-height:1.65;}
+
+.q-card{background-color:#FFFFFF;border:2px solid #DDDDDD;border-radius:12px;margin-bottom:12px;overflow:hidden;}
+.q-card.answered{border-color:#0A4040;}
+.q-head{padding:18px 20px 14px;}
+.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.q-badge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:100px;border:1.5px solid;}
+.q-badge.c{color:#7A4F00;border-color:#C8960A;background-color:#FFF8E6;}
+.q-badge.h{color:#0A4040;border-color:#2E9090;background-color:#E0F5F5;}
+.q-badge.a{color:#7A0E1A;border-color:#C04050;background-color:#FFF0F2;}
+.q-num{font-size:11px;color:#777777;font-family:'JetBrains Mono',monospace;}
+.q-comp{font-size:12px;color:#444444;font-weight:600;}
+.q-text{font-size:15px;font-weight:600;line-height:1.5;color:#111111;}
+.q-ctx{font-size:12px;color:#666666;margin-top:4px;font-style:italic;}
+
+.q-options{padding:0 10px 12px;}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;margin-bottom:6px;border:2px solid #DDDDDD;border-radius:10px;cursor:pointer;transition:all .15s;background-color:#FAFAFA;}
+.opt:hover{border-color:#0A4040;background-color:#E0F5F5;}
+.opt.sel-c{border-color:#C8960A;background-color:#FFF8E6;}
+.opt.sel-h{border-color:#0A4040;background-color:#E0F5F5;}
+.opt.sel-a{border-color:#C04050;background-color:#FFF0F2;}
+.opt-letter{width:26px;height:26px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;background-color:#EEEEEE;color:#555555;border:1.5px solid #CCCCCC;transition:all .15s;}
+.opt.sel-c .opt-letter{background-color:#FFF8E6;color:#7A4F00;border-color:#C8960A;}
+.opt.sel-h .opt-letter{background-color:#E0F5F5;color:#0A4040;border-color:#0A4040;}
+.opt.sel-a .opt-letter{background-color:#FFF0F2;color:#7A0E1A;border-color:#C04050;}
+.opt-text{font-size:14px;line-height:1.55;color:#222222;padding-top:3px;}
+.opt.sel-c .opt-text,.opt.sel-h .opt-text,.opt.sel-a .opt-text{color:#111111;font-weight:500;}
+
+.cta{text-align:center;padding:40px 0 0;}
+.btn-gerar{background-color:#0A4040;color:#FFFFFF;border:none;cursor:pointer;padding:16px 52px;border-radius:100px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;transition:all .2s;}
+.btn-gerar:hover{background-color:#111111;transform:translateY(-1px);}
+.cta-note{font-size:12px;color:#666666;margin-top:10px;}
+.err{background-color:#FFF0F2;border:2px solid #C04050;color:#7A0E1A;padding:12px 16px;border-radius:8px;font-size:13px;margin-top:14px;display:none;}
+
+/* ── RELATÓRIO ── */
+#report-view{display:none;background-color:#FFFFFF;}
+.rpt-bar{background-color:#FFFFFF;border-bottom:2px solid #DDDDDD;padding:12px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.rpt-bar-note{font-size:12px;color:#666666;}
+.rpt-bar-btns{display:flex;gap:8px;}
+.btn-back,.btn-print{padding:8px 20px;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:2px solid;transition:all .2s;}
+.btn-back{background-color:#FFFFFF;border-color:#CCCCCC;color:#555555;}
+.btn-back:hover{border-color:#111111;color:#111111;}
+.btn-print{background-color:#0A4040;border-color:#0A4040;color:#FFFFFF;}
+.btn-print:hover{background-color:#111111;border-color:#111111;}
+
+.rpt-shell{max-width:860px;margin:0 auto;padding:0 32px 80px;background-color:#FFFFFF;}
+
+/* BADGE NO RELATÓRIO */
+.rpt-aplicacao{
+  display:inline-flex;align-items:center;gap:8px;
+  background-color:#0A4040;color:#FFFFFF;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;padding:5px 12px;border-radius:100px;
+  margin-bottom:10px;
+}
+
+.rpt-hero{padding:40px 0 28px;border-bottom:2px solid #EEEEEE;}
+.rpt-eye{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#7A4F00;margin-bottom:6px;}
+.rpt-name{font-family:'Merriweather',serif;font-size:clamp(26px,5vw,42px);font-weight:900;line-height:1.05;color:#111111;margin-bottom:4px;}
+.rpt-sub{font-size:13px;color:#666666;margin-bottom:16px;}
+.rpt-id-row{display:flex;gap:28px;flex-wrap:wrap;}
+.rpt-id-item strong{display:block;font-size:13px;font-weight:700;color:#111111;}
+.rpt-id-item span{font-size:11px;color:#666666;}
+
+.rpt-sec{padding:32px 0;border-bottom:2px solid #EEEEEE;}
+.rpt-sec:last-child{border-bottom:none;}
+.rpt-sec-eye{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#888888;margin-bottom:4px;}
+.rpt-sec-title{font-family:'Merriweather',serif;font-size:22px;font-weight:700;color:#111111;margin-bottom:16px;}
+
+.resumo-cha{border:2px solid #CCCCCC;border-radius:14px;overflow:hidden;}
+.resumo-head{background-color:#0A4040;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;}
+.resumo-head-title{font-family:'Merriweather',serif;font-size:17px;font-weight:700;color:#FFFFFF;}
+.resumo-head-sub{font-size:11px;color:#AAAAAA;margin-top:2px;}
+.resumo-head-scores{display:flex;gap:20px;text-align:center;}
+.resumo-head-score-val{font-family:'Merriweather',serif;font-size:26px;font-weight:900;color:#FFFFFF;line-height:1;}
+.resumo-head-score-lbl{font-size:10px;color:#AAAAAA;letter-spacing:1px;margin-top:2px;}
+.resumo-cols{display:grid;grid-template-columns:1fr 1fr;}
+.resumo-col{padding:20px 22px;}
+.resumo-col.fortes{background-color:#E0F5F5;border-right:2px solid #CCCCCC;}
+.resumo-col.desenvolver{background-color:#FFF8E6;}
+.resumo-col-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+.resumo-col.fortes .resumo-col-title{color:#0A4040;}
+.resumo-col.desenvolver .resumo-col-title{color:#7A4F00;}
+.resumo-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.1);}
+.resumo-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.resumo-item-score{width:30px;height:30px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;}
+.resumo-col.fortes .resumo-item-score{background-color:rgba(10,64,64,.15);color:#0A4040;}
+.resumo-col.desenvolver .resumo-item-score{background-color:rgba(122,79,0,.15);color:#7A4F00;}
+.resumo-item-name{font-size:13px;font-weight:700;color:#111111;}
+.resumo-item-tag{font-size:11px;color:#555555;font-weight:500;margin-top:1px;}
+.resumo-item-desc{font-size:12px;color:#333333;line-height:1.5;margin-top:4px;}
+
+.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.sc-card{border-radius:12px;padding:20px;text-align:center;border:2px solid;}
+.sc-card.c{border-color:#C8960A;background-color:#FFF8E6;}
+.sc-card.h{border-color:#0A4040;background-color:#E0F5F5;}
+.sc-card.a{border-color:#C04050;background-color:#FFF0F2;}
+.sc-letter{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;font-weight:700;margin-bottom:4px;}
+.sc-card.c .sc-letter{color:#7A4F00;} .sc-card.h .sc-letter{color:#0A4040;} .sc-card.a .sc-letter{color:#7A0E1A;}
+.sc-name{font-size:11px;color:#444444;margin-bottom:12px;font-weight:600;}
+.sc-val{font-family:'Merriweather',serif;font-size:42px;font-weight:900;line-height:1;}
+.sc-card.c .sc-val{color:#7A4F00;} .sc-card.h .sc-val{color:#0A4040;} .sc-card.a .sc-val{color:#7A0E1A;}
+.sc-denom{font-size:12px;color:#666666;margin-top:2px;}
+.sc-bar{height:5px;background-color:rgba(0,0,0,.12);border-radius:4px;margin-top:12px;overflow:hidden;}
+.sc-fill{height:100%;border-radius:4px;}
+.sc-card.c .sc-fill{background-color:#7A4F00;} .sc-card.h .sc-fill{background-color:#0A4040;} .sc-card.a .sc-fill{background-color:#7A0E1A;}
+
+.rtable{width:100%;border-collapse:collapse;}
+.rtable th{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#333333;padding:10px 12px;text-align:left;border-bottom:2px solid #CCCCCC;background-color:#F5F5F5;}
+.rtable td{padding:9px 12px;border-bottom:1px solid #EEEEEE;vertical-align:middle;}
+.rtable tr:last-child td{border-bottom:none;}
+.rt-name{font-size:13px;font-weight:600;color:#111111;}
+.rt-dim{font-size:10px;color:#666666;margin-top:1px;font-weight:600;}
+.rt-bar-cell{width:160px;}
+.rt-bar{height:6px;background-color:#EEEEEE;border-radius:3px;overflow:hidden;}
+.rt-fill{height:100%;border-radius:3px;}
+.rt-fill.c{background-color:#7A4F00;} .rt-fill.h{background-color:#0A4040;} .rt-fill.a{background-color:#7A0E1A;}
+.rt-score{font-family:'JetBrains Mono',monospace;font-size:11px;color:#555555;width:36px;text-align:right;}
+.rt-lv{font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;white-space:nowrap;border:1.5px solid;}
+.rt-lv.hi{color:#0A4040;background-color:#E0F5F5;border-color:#2E9090;}
+.rt-lv.md{color:#7A4F00;background-color:#FFF8E6;border-color:#C8960A;}
+.rt-lv.lo{color:#7A0E1A;background-color:#FFF0F2;border-color:#C04050;}
+
+.perfil-box{background-color:#0A4040;border-radius:12px;padding:28px 32px;}
+.perfil-box-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#AAAAAA;margin-bottom:6px;}
+.perfil-box-title{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:#FFFFFF;margin-bottom:12px;line-height:1.3;}
+.perfil-box-text{font-size:14px;line-height:1.8;color:#DDDDDD;}
+
+.det-card{background-color:#FFFFFF;border:2px solid #DDDDDD;border-radius:10px;margin-bottom:10px;overflow:hidden;}
+.det-head{padding:12px 16px;border-bottom:1px solid #EEEEEE;display:flex;align-items:center;justify-content:space-between;background-color:#F5F5F5;}
+.det-left{display:flex;align-items:center;gap:10px;}
+.det-dot{width:8px;height:8px;border-radius:50%;}
+.det-dot.c{background-color:#7A4F00;} .det-dot.h{background-color:#0A4040;} .det-dot.a{background-color:#7A0E1A;}
+.det-name{font-size:14px;font-weight:700;color:#111111;}
+.det-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;border:1.5px solid;}
+.det-badge.hi{color:#0A4040;background-color:#E0F5F5;border-color:#2E9090;}
+.det-badge.md{color:#7A4F00;background-color:#FFF8E6;border-color:#C8960A;}
+.det-badge.lo{color:#7A0E1A;background-color:#FFF0F2;border-color:#C04050;}
+.det-body{padding:14px 16px;}
+.det-analise{font-size:13px;color:#222222;line-height:1.7;margin-bottom:12px;}
+.det-beh{border-top:1px solid #EEEEEE;padding-top:10px;}
+.det-beh-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#666666;margin-bottom:8px;}
+.beh-row{display:flex;gap:8px;margin-bottom:6px;font-size:13px;color:#222222;line-height:1.5;}
+.beh-row::before{content:'→';font-weight:700;flex-shrink:0;}
+.beh-row.c::before{color:#7A4F00;} .beh-row.h::before{color:#0A4040;} .beh-row.a::before{color:#7A0E1A;}
+
+.choices-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.choice-item{background-color:#FAFAFA;border:2px solid #DDDDDD;border-radius:10px;padding:13px 15px;}
+.choice-dim{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
+.choice-dim.c{color:#7A4F00;} .choice-dim.h{color:#0A4040;} .choice-dim.a{color:#7A0E1A;}
+.choice-comp{font-size:12px;font-weight:700;color:#111111;margin-bottom:4px;}
+.choice-resp{font-size:12px;color:#333333;line-height:1.5;font-style:italic;}
+
+.pdi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pdi-card{background-color:#FFFFFF;border:2px solid #DDDDDD;border-radius:10px;padding:16px;}
+.pdi-icon{font-size:20px;margin-bottom:6px;display:block;}
+.pdi-title{font-size:13px;font-weight:700;color:#111111;margin-bottom:5px;}
+.pdi-text{font-size:12px;color:#333333;line-height:1.6;}
+.pdi-dim{font-family:'JetBrains Mono',monospace;font-size:9px;color:#888888;margin-top:7px;letter-spacing:1px;text-transform:uppercase;}
+
+.note-box{font-size:13px;color:#333333;margin-bottom:14px;line-height:1.7;border-left:3px solid #CCCCCC;padding-left:14px;}
+
+.rpt-footer{border-top:2px solid #EEEEEE;padding:20px 0 0;display:flex;justify-content:space-between;align-items:center;margin-top:32px;}
+.rpt-footer-l{font-size:11px;color:#666666;line-height:1.7;}
+.rpt-footer-r{font-family:'Merriweather',serif;font-size:22px;font-weight:900;color:#DDDDDD;letter-spacing:4px;}
+
+@media print{
+  html,body{background-color:#FFFFFF!important;color:#111111!important;}
+  .prog-wrap,#form-view,.rpt-bar{display:none!important;}
+  #report-view{display:block!important;}
+  .perfil-box,.resumo-head,.sc-card,.rt-fill,.sc-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .rpt-sec{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+
+<!-- FORMULÁRIO -->
+<div id="form-view">
+<div style="max-width:700px;margin:0 auto;padding:0 20px 80px;background-color:#FFFFFF;">
+
+  <div class="hero">
+    <div class="aplicacao-badge">Mapeamento CHA <span>2ª Aplicação</span></div>
+    <span class="hero-tag">Liderança e Coaching · Diagnóstico de Evolução</span>
+    <h1>Como você está <em>agora</em></h1>
+    <p class="hero-desc">Novas situações, mesmas competências. Responda pelo que você faria hoje — não pelo que aprendeu que deveria fazer.</p>
+    <div class="hero-aviso">As situações são diferentes das anteriores. Isso é intencional. Responda com honestidade — é a única forma de enxergar sua evolução real.</div>
+    <div class="cha-pills">
+      <span class="pill c">C · Conhecimento</span>
+      <span class="pill h">H · Habilidade</span>
+      <span class="pill a">A · Atitude</span>
+    </div>
+  </div>
+
+  <div class="id-card">
+    <div class="id-title">Identificação do Aluno</div>
+    <div class="id-grid">
+      <div><label class="f-label">Nome completo *</label><input type="text" id="f-nome" placeholder="Seu nome completo"></div>
+      <div><label class="f-label">Matrícula *</label><input type="text" id="f-matricula" placeholder="Número da matrícula"></div>
+    </div>
+    <div class="id-grid" style="margin-top:12px">
+      <div><label class="f-label">Curso</label><input type="text" id="f-curso" placeholder="Ex: Administração, Gestão de RH..."></div>
+      <div><label class="f-label">Professor(a)</label><input type="text" id="f-professor" placeholder="Nome do(a) professor(a)"></div>
+    </div>
+  </div>
+
+  <!-- BLOCO C -->
+  <div class="sec-header"><div class="sec-tag c">Bloco C · Conhecimentos</div><div class="sec-title">O que você sabe</div><div class="sec-desc">Situações que revelam o quanto seu conhecimento sobre liderança e pessoas guia suas escolhas.</div></div>
+
+  <!-- Q1: Autoconhecimento -->
+  <div class="q-card" id="qc-c1">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge c">Conhecimento</span><span class="q-num">Q1</span><span class="q-comp">Autoconhecimento</span></div>
+      <div class="q-text">Você termina uma reunião importante com a sensação de que não foi bem — falou mais do que deveria, ficou na defensiva em um ponto. O que você faz com isso?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('c1','A',3,this)"><div class="opt-letter">A</div><div class="opt-text">Reconheço que não foi bem, mas prefiro não ficar analisando — o que está feito, está feito.</div></div>
+      <div class="opt" onclick="pick('c1','B',5,this)"><div class="opt-letter">B</div><div class="opt-text">Paro um momento, identifico exatamente o que me tirou do eixo e o que eu faria diferente — isso vira aprendizado concreto.</div></div>
+      <div class="opt" onclick="pick('c1','C',2,this)"><div class="opt-letter">C</div><div class="opt-text">Fico ruminando por horas, mas sem chegar a nenhuma conclusão prática sobre o que mudaria.</div></div>
+      <div class="opt" onclick="pick('c1','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Acho que foi normal — reuniões têm altos e baixos, não vale a pena gastar energia nisso.</div></div>
+    </div>
+  </div>
+
+  <!-- Q2: Inteligência Emocional -->
+  <div class="q-card" id="qc-c2">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge c">Conhecimento</span><span class="q-num">Q2</span><span class="q-comp">Inteligência Emocional</span></div>
+      <div class="q-text">Você percebe que um colega está sendo seco com todo mundo há alguns dias — incluindo com você — sem motivo aparente. Como você interpreta isso?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('c2','A',2,this)"><div class="opt-letter">A</div><div class="opt-text">Acho que ele está sendo mal-educado e começo a agir da mesma forma com ele.</div></div>
+      <div class="opt" onclick="pick('c2','B',5,this)"><div class="opt-letter">B</div><div class="opt-text">Percebo que provavelmente há algo acontecendo com ele — o comportamento não parece pessoal. Busco um momento para perguntar se está bem.</div></div>
+      <div class="opt" onclick="pick('c2','C',3,this)"><div class="opt-letter">C</div><div class="opt-text">Noto o comportamento mas prefiro não me envolver — cada um tem seus momentos.</div></div>
+      <div class="opt" onclick="pick('c2','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Não percebo nada de diferente até que alguém me conta que ele está passando por algo difícil.</div></div>
+    </div>
+  </div>
+
+  <!-- Q3: Estilos de Liderança -->
+  <div class="q-card" id="qc-c3">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge c">Conhecimento</span><span class="q-num">Q3</span><span class="q-comp">Estilos de Liderança</span></div>
+      <div class="q-text">Você tem dois colegas para orientar numa mesma tarefa: um é experiente mas está desmotivado; o outro é iniciante mas muito engajado. Como você age com cada um?</div>
+      <div class="q-ctx">Pense em como você se comunicaria e o nível de autonomia que daria a cada um.</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('c3','A',2,this)"><div class="opt-letter">A</div><div class="opt-text">Trato os dois da mesma forma — explico tudo do zero para garantir que ninguém erre.</div></div>
+      <div class="opt" onclick="pick('c3','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Dou mais atenção ao iniciante, que precisa mais de mim, e deixo o experiente tocar sozinho.</div></div>
+      <div class="opt" onclick="pick('c3','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Com o experiente, busco reacender o interesse — ouço o que o motiva e dou contexto do impacto. Com o iniciante, ofereço estrutura e presença constante.</div></div>
+      <div class="opt" onclick="pick('c3','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Deixo os dois se virarem — quem precisar, vai pedir ajuda.</div></div>
+    </div>
+  </div>
+
+  <!-- Q4: Motivação Humana -->
+  <div class="q-card" id="qc-c4">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge c">Conhecimento</span><span class="q-num">Q4</span><span class="q-comp">Motivação Humana</span></div>
+      <div class="q-text">Você precisa engajar um colega para uma tarefa chata mas importante. Ele é do tipo que não liga para reconhecimento público, mas valoriza muito autonomia. O que você faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('c4','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Digo que vai ser ótimo para o currículo dele e que o gestor vai valorizar.</div></div>
+      <div class="opt" onclick="pick('c4','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Explico a importância da tarefa e peço que ele colabore.</div></div>
+      <div class="opt" onclick="pick('c4','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Dou a ele liberdade de definir como vai executar a tarefa e quando vai entregar — dentro do prazo. Autônomo engaja melhor quando tem espaço.</div></div>
+      <div class="opt" onclick="pick('c4','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Ofereço que o gestor reconheça o trabalho dele na reunião de equipe.</div></div>
+    </div>
+  </div>
+
+  <!-- Q5: Ferramentas de Desenvolvimento -->
+  <div class="q-card" id="qc-c5">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge c">Conhecimento</span><span class="q-num">Q5</span><span class="q-comp">Ferramentas de Desenvolvimento</span></div>
+      <div class="q-text">Um colega veio te contar que está insatisfeito com seu crescimento profissional mas não sabe o que fazer. Você tem 15 minutos. O que faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('c5','A',5,this)"><div class="opt-letter">A</div><div class="opt-text">Faço perguntas: o que ele quer, o que o impede, o que já tentou. Ajudo a clarear o que está nublado — sem dar receita pronta.</div></div>
+      <div class="opt" onclick="pick('c5','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Compartilho o que funcionou para mim e sugiro alguns cursos ou livros.</div></div>
+      <div class="opt" onclick="pick('c5','C',2,this)"><div class="opt-letter">C</div><div class="opt-text">Digo que entendo a frustração e que ele deve conversar com o gestor sobre isso.</div></div>
+      <div class="opt" onclick="pick('c5','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Digo que é normal se sentir assim e que as coisas tendem a melhorar com o tempo.</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO H -->
+  <div class="sec-header"><div class="sec-tag h">Bloco H · Habilidades</div><div class="sec-title">O que você sabe fazer</div><div class="sec-desc">Situações que mostram como você age na prática — além do que sabe na teoria.</div></div>
+
+  <!-- Q6: Comunicação -->
+  <div class="q-card" id="qc-h1">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q6</span><span class="q-comp">Comunicação</span></div>
+      <div class="q-text">Você precisa dizer a um colega que o trabalho que ele entregou está abaixo do esperado e vai precisar ser refeito. Ele claramente se dedicou muito. Como você faz isso?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h1','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Elogio bastante o esforço e deixo no ar que algumas coisas precisam ser ajustadas — não quero desmotivar.</div></div>
+      <div class="opt" onclick="pick('h1','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Digo direto que precisará ser refeito e explico os motivos — objetivo antes de empático.</div></div>
+      <div class="opt" onclick="pick('h1','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Reconheço o esforço genuinamente, explico o que não atende ao esperado com clareza e ofereço ajuda para o refazer — direto e cuidadoso ao mesmo tempo.</div></div>
+      <div class="opt" onclick="pick('h1','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Peço a outra pessoa para dar esse retorno — prefiro evitar conflito.</div></div>
+    </div>
+  </div>
+
+  <!-- Q7: Escuta Ativa -->
+  <div class="q-card" id="qc-h2">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q7</span><span class="q-comp">Escuta Ativa</span></div>
+      <div class="q-text">Um colega está te explicando um problema e, no meio da conversa, você percebe que já sabe a solução. O que você faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h2','A',2,this)"><div class="opt-letter">A</div><div class="opt-text">Interrompo educadamente e já apresento a solução — ganho tempo dos dois.</div></div>
+      <div class="opt" onclick="pick('h2','B',5,this)"><div class="opt-letter">B</div><div class="opt-text">Deixo ele terminar — às vezes o que parece ser a solução muda conforme mais contexto aparece. Depois pergunto se posso compartilhar o que pensei.</div></div>
+      <div class="opt" onclick="pick('h2','C',3,this)"><div class="opt-letter">C</div><div class="opt-text">Ouço até o fim mas já fui formulando minha resposta mentalmente — respondo rápido assim que ele termina.</div></div>
+      <div class="opt" onclick="pick('h2','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Já fico impaciente visualmente — ele percebe que estou ansioso para falar.</div></div>
+    </div>
+  </div>
+
+  <!-- Q8: Feedback -->
+  <div class="q-card" id="qc-h3">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q8</span><span class="q-comp">Feedback</span></div>
+      <div class="q-text">Você recebe um feedback do seu professor dizendo que sua participação em sala tem sido passiva — você contribui pouco e parece desinteressado. Você discorda: estava com problemas pessoais. Como reage?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h3','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Explico imediatamente o contexto pessoal — o feedback não foi justo e preciso me defender.</div></div>
+      <div class="opt" onclick="pick('h3','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Ouço, agradeço e depois explico brevemente o que estava acontecendo.</div></div>
+      <div class="opt" onclick="pick('h3','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Ouço até o fim sem interromper. Agradeço o feedback, reconheço o comportamento externo que o gerou e compartilho o contexto como informação — não como justificativa.</div></div>
+      <div class="opt" onclick="pick('h3','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Concordo na hora para encerrar o assunto, mas por dentro fico ressentido.</div></div>
+    </div>
+  </div>
+
+  <!-- Q9: Gestão de Conflitos -->
+  <div class="q-card" id="qc-h4">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q9</span><span class="q-comp">Gestão de Conflitos</span></div>
+      <div class="q-text">Você está num grupo de trabalho e dois colegas discordam sobre como entregar o projeto. A discussão já está acalorada e o prazo está próximo. Ninguém pediu sua opinião. O que você faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h4','A',1,this)"><div class="opt-letter">A</div><div class="opt-letter">A</div><div class="opt-text">Fico em silêncio — não fui chamado e não quero me meter.</div></div>
+      <div class="opt" onclick="pick('h4','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Tomo partido de quem acho que está certo e defendo essa posição.</div></div>
+      <div class="opt" onclick="pick('h4','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Proponho pausar a discussão, resumo o que cada um quer garantir e sugiro uma abordagem que incorpore os dois pontos — o objetivo é o prazo, não quem vence.</div></div>
+      <div class="opt" onclick="pick('h4','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Sugiro que levem para o professor ou responsável decidir — eles que resolvam.</div></div>
+    </div>
+  </div>
+
+  <!-- Q10: Influência -->
+  <div class="q-card" id="qc-h5">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q10</span><span class="q-comp">Influência</span></div>
+      <div class="q-text">Você quer mudar a forma como um processo funciona no trabalho. Seu gestor não é avesso à mudança, mas é cético por padrão — precisa de evidência concreta para topar algo novo. Como você prepara sua proposta?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h5','A',3,this)"><div class="opt-letter">A</div><div class="opt-text">Preparo uma apresentação bem estruturada com os benefícios da mudança e espero que o argumento convença.</div></div>
+      <div class="opt" onclick="pick('h5','B',5,this)"><div class="opt-letter">B</div><div class="opt-text">Busco dados de casos reais, proponho um piloto de baixo risco e já antecipo as objeções que ele provavelmente vai levantar — falo a linguagem de quem precisa ser convencido.</div></div>
+      <div class="opt" onclick="pick('h5','C',1,this)"><div class="opt-letter">C</div><div class="opt-text">Não apresento formalmente — comento informalmente e espero que a ideia ganhe tração sozinha.</div></div>
+      <div class="opt" onclick="pick('h5','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Apresento a ideia e, se ele resistir, insisto mostrando mais argumentos lógicos.</div></div>
+    </div>
+  </div>
+
+  <!-- Q11: Tomada de Decisão -->
+  <div class="q-card" id="qc-h6">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q11</span><span class="q-comp">Tomada de Decisão</span></div>
+      <div class="q-text">Você precisa decidir entre duas opções para um projeto: a A é mais segura mas entrega resultado menor; a B tem mais risco mas pode entregar muito mais. Você não tem todas as informações que gostaria. O que faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h6','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Escolho a A — em dúvida, o seguro é melhor do que arriscar.</div></div>
+      <div class="opt" onclick="pick('h6','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Peço mais tempo para levantar mais dados antes de decidir.</div></div>
+      <div class="opt" onclick="pick('h6','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Defino qual critério é mais importante para este contexto, avalio o risco real de B com as informações que tenho, decido e comunico o raciocínio — não espero certeza absoluta.</div></div>
+      <div class="opt" onclick="pick('h6','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Apresento as duas opções para quem tem mais experiência e peço que decidam por mim.</div></div>
+    </div>
+  </div>
+
+  <!-- Q12: Desenvolvimento de Pessoas -->
+  <div class="q-card" id="qc-h7">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge h">Habilidade</span><span class="q-num">Q12</span><span class="q-comp">Desenvolvimento de Pessoas</span></div>
+      <div class="q-text">Um colega está repetindo um erro que você já cometeu no passado. Você sabe exatamente como resolver. O que você faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('h7','A',2,this)"><div class="opt-letter">A</div><div class="opt-text">Mostro como se faz — é mais rápido e ele aprende vendo.</div></div>
+      <div class="opt" onclick="pick('h7','B',5,this)"><div class="opt-letter">B</div><div class="opt-text">Conto que já passei por isso, pergunto o que ele já tentou e, com perguntas, o ajudo a encontrar o caminho — a experiência dele precisa ser dele.</div></div>
+      <div class="opt" onclick="pick('h7','C',3,this)"><div class="opt-letter">C</div><div class="opt-text">Explico o que aprendi quando cometi o mesmo erro e dou o passo a passo do que fazer.</div></div>
+      <div class="opt" onclick="pick('h7','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Não me envolvo — ele precisa aprender com as próprias consequências.</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO A -->
+  <div class="sec-header"><div class="sec-tag a">Bloco A · Atitudes</div><div class="sec-title">Como você age</div><div class="sec-desc">Situações que revelam seus padrões reais de comportamento — o que você faz quando ninguém está medindo.</div></div>
+
+  <!-- Q13: Responsabilidade -->
+  <div class="q-card" id="qc-a1">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge a">Atitude</span><span class="q-num">Q13</span><span class="q-comp">Responsabilidade</span></div>
+      <div class="q-text">Um projeto do qual você faz parte atrasa. O atraso foi causado por uma combinação de fatores: parte foi sua demora, parte foi um imprevisto externo. O gestor pergunta o que aconteceu. O que você diz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('a1','A',2,this)"><div class="opt-letter">A</div><div class="opt-text">Explico os imprevistos externos que causaram o atraso — são os fatores mais relevantes.</div></div>
+      <div class="opt" onclick="pick('a1','B',5,this)"><div class="opt-letter">B</div><div class="opt-text">Assumo minha parte com clareza, explico o que foi externo sem usar como escudo e apresento o que já estou fazendo para recuperar o prazo.</div></div>
+      <div class="opt" onclick="pick('a1','C',3,this)"><div class="opt-letter">C</div><div class="opt-text">Falo dos dois fatores de forma equilibrada — os externos e a minha parte.</div></div>
+      <div class="opt" onclick="pick('a1','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Foco no imprevisto externo — minha parte foi menor e admiti-la vai me prejudicar.</div></div>
+    </div>
+  </div>
+
+  <!-- Q14: Proatividade -->
+  <div class="q-card" id="qc-a2">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge a">Atitude</span><span class="q-num">Q14</span><span class="q-comp">Proatividade</span></div>
+      <div class="q-text">Você percebe que vai conseguir terminar seu trabalho antes do prazo. Ainda sobram dois dias. O que você faz com esse tempo?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('a2','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Entrego no prazo combinado — não adianta antecipar, pode parecer que estava sobrando tempo.</div></div>
+      <div class="opt" onclick="pick('a2','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Reviso o trabalho mais uma vez e entrego antes do prazo.</div></div>
+      <div class="opt" onclick="pick('a2','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Entrego adiantado, aviso o gestor e ofereço ajuda em algo que esteja parado ou atrasado — tempo livre vira capital de colaboração.</div></div>
+      <div class="opt" onclick="pick('a2','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Uso o tempo para descansar — trabalhei muito para chegar aqui, mereço.</div></div>
+    </div>
+  </div>
+
+  <!-- Q15: Resiliência -->
+  <div class="q-card" id="qc-a3">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge a">Atitude</span><span class="q-num">Q15</span><span class="q-comp">Resiliência</span></div>
+      <div class="q-text">Você trabalhou muito em uma proposta e ela foi rejeitada. Não deram muito feedback — só disseram que não era o momento certo. Como você reage nos dias seguintes?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('a3','A',2,this)"><div class="opt-letter">A</div><div class="opt-text">Fico desanimado por um bom tempo — é difícil investir tanto e não ver resultado.</div></div>
+      <div class="opt" onclick="pick('a3','B',4,this)"><div class="opt-letter">B</div><div class="opt-text">Fico chateado alguns dias, mas retomo o ritmo e guardo a proposta para um momento melhor.</div></div>
+      <div class="opt" onclick="pick('a3','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Peço um retorno mais detalhado para entender o que poderia ser melhor, refino a proposta e defino quando voltar com ela — rejeição vira insumo.</div></div>
+      <div class="opt" onclick="pick('a3','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Abandono a ideia — se não foi aprovada, provavelmente não era boa mesmo.</div></div>
+    </div>
+  </div>
+
+  <!-- Q16: Empatia e Coletivo -->
+  <div class="q-card" id="qc-a4">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge a">Atitude</span><span class="q-num">Q16</span><span class="q-comp">Empatia e Coletivo</span></div>
+      <div class="q-text">Você vai ser reconhecido por um projeto que foi resultado do esforço coletivo da equipe. O gestor vai destacar seu nome em uma reunião importante. O que você faz?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('a4','A',5,this)"><div class="opt-letter">A</div><div class="opt-text">Agradeço o reconhecimento e imediatamente nomeio os colegas que foram fundamentais — o resultado foi coletivo e isso precisa ficar claro.</div></div>
+      <div class="opt" onclick="pick('a4','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Aceito o reconhecimento na reunião e depois agradeço os colegas em particular.</div></div>
+      <div class="opt" onclick="pick('a4','C',2,this)"><div class="opt-letter">C</div><div class="opt-text">Aceito — eu coordenei o projeto, então faz sentido que meu nome seja destacado.</div></div>
+      <div class="opt" onclick="pick('a4','D',1,this)"><div class="opt-letter">D</div><div class="opt-text">Aceito sem comentar — foi o gestor que quis reconhecer assim, não é minha decisão mudar isso.</div></div>
+    </div>
+  </div>
+
+  <!-- Q17: Ética e Consistência -->
+  <div class="q-card" id="qc-a5">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge a">Atitude</span><span class="q-num">Q17</span><span class="q-comp">Ética e Consistência</span></div>
+      <div class="q-text">Você está numa roda de conversa e colegas começam a falar mal de um outro colega que não está presente — algo que você já ouviu antes mas nunca confrontou. O que você faz desta vez?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('a5','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Participo da conversa — é uma situação social e não quero criar clima.</div></div>
+      <div class="opt" onclick="pick('a5','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Fico em silêncio e mudo de assunto quando há abertura — sem confronto direto.</div></div>
+      <div class="opt" onclick="pick('a5','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Digo que prefiro não falar de alguém que não está presente para se defender — e proponho mudar de assunto. Pode ser desconfortável, mas é coerente com o que acredito.</div></div>
+      <div class="opt" onclick="pick('a5','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Fico calado — não é meu papel julgar os outros por como conversam.</div></div>
+    </div>
+  </div>
+
+  <!-- Q18: Mentalidade de Crescimento -->
+  <div class="q-card" id="qc-a6">
+    <div class="q-head">
+      <div class="q-meta"><span class="q-badge a">Atitude</span><span class="q-num">Q18</span><span class="q-comp">Mentalidade de Crescimento</span></div>
+      <div class="q-text">Você recebeu uma oportunidade de liderar um projeto pequeno, mas fora da sua zona de conforto — algo que nunca fez antes. Há risco real de errar na frente dos outros. O que você sente e decide?</div>
+    </div>
+    <div class="q-options">
+      <div class="opt" onclick="pick('a6','A',1,this)"><div class="opt-letter">A</div><div class="opt-text">Recuso — prefiro me destacar no que já faço bem do que arriscar errar em algo novo.</div></div>
+      <div class="opt" onclick="pick('a6','B',3,this)"><div class="opt-letter">B</div><div class="opt-text">Aceito mas fico muito ansioso — a preocupação de errar domina mais do que a vontade de aprender.</div></div>
+      <div class="opt" onclick="pick('a6','C',5,this)"><div class="opt-letter">C</div><div class="opt-text">Aceito consciente do risco — a desconforto é sinal de que estou crescendo. Me preparo bem, peço ajuda quando precisar e trato o erro, se vier, como parte do processo.</div></div>
+      <div class="opt" onclick="pick('a6','D',2,this)"><div class="opt-letter">D</div><div class="opt-text">Aceito, mas já começo a pensar em justificativas caso não vá bem — me protejo antes de tentar.</div></div>
+    </div>
+  </div>
+
+  <div id="err" class="err">Preencha o nome, a matrícula e responda todas as 18 questões antes de gerar o diagnóstico.</div>
+  <div class="cta">
+    <button class="btn-gerar" onclick="gerar()">Gerar Diagnóstico CHA</button>
+    <div class="cta-note">Relatório gerado nesta página — pronto para impressão.</div>
+  </div>
+</div>
+</div>
+
+<!-- RELATÓRIO -->
+<div id="report-view">
+  <div class="rpt-bar">
+    <div class="rpt-bar-note">Diagnóstico CHA — 2ª Aplicação gerado</div>
+    <div class="rpt-bar-btns">
+      <button class="btn-back" onclick="voltar()">Voltar</button>
+      <button class="btn-print" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>
+  <div class="rpt-shell">
+
+    <div class="rpt-hero">
+      <div class="rpt-aplicacao">Mapeamento CHA · 2ª Aplicação</div>
+      <div class="rpt-eye">Diagnóstico de Evolução · Liderança e Coaching</div>
+      <div class="rpt-name" id="r-nome">—</div>
+      <div class="rpt-sub" id="r-data">—</div>
+      <div class="rpt-id-row">
+        <div class="rpt-id-item"><strong id="r-matricula">—</strong><span>Matrícula</span></div>
+        <div class="rpt-id-item"><strong id="r-curso">—</strong><span>Curso</span></div>
+        <div class="rpt-id-item"><strong id="r-professor">—</strong><span>Professor(a)</span></div>
+      </div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 01 · Diagnóstico Consolidado</div>
+      <div class="rpt-sec-title">Quadro Resumo — Pontos Fortes e a Desenvolver</div>
+      <div class="resumo-cha">
+        <div class="resumo-head">
+          <div><div class="resumo-head-title">Mapeamento CHA — 2ª Aplicação</div><div class="resumo-head-sub">Baseado nas 18 novas situações respondidas</div></div>
+          <div class="resumo-head-scores">
+            <div><div class="resumo-head-score-val" id="r-sc-mini">—</div><div class="resumo-head-score-lbl">C /25</div></div>
+            <div><div class="resumo-head-score-val" id="r-sh-mini">—</div><div class="resumo-head-score-lbl">H /35</div></div>
+            <div><div class="resumo-head-score-val" id="r-sa-mini">—</div><div class="resumo-head-score-lbl">A /30</div></div>
+          </div>
+        </div>
+        <div class="resumo-cols">
+          <div class="resumo-col fortes"><div class="resumo-col-title">Pontos Fortes</div><div id="r-fortes"></div></div>
+          <div class="resumo-col desenvolver"><div class="resumo-col-title">Pontos a Desenvolver</div><div id="r-desenvolver"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 02 · Pontuação por Competência</div>
+      <div class="rpt-sec-title">Resultado das 18 Situações</div>
+      <div class="score-row">
+        <div class="sc-card c"><div class="sc-letter">CONHECIMENTO</div><div class="sc-name">O que você sabe</div><div class="sc-val" id="r-sc">—</div><div class="sc-denom">de 25 pontos</div><div class="sc-bar"><div class="sc-fill" id="r-sc-b" style="width:0%"></div></div></div>
+        <div class="sc-card h"><div class="sc-letter">HABILIDADE</div><div class="sc-name">O que você sabe fazer</div><div class="sc-val" id="r-sh">—</div><div class="sc-denom">de 35 pontos</div><div class="sc-bar"><div class="sc-fill" id="r-sh-b" style="width:0%"></div></div></div>
+        <div class="sc-card a"><div class="sc-letter">ATITUDE</div><div class="sc-name">Como você age</div><div class="sc-val" id="r-sa">—</div><div class="sc-denom">de 30 pontos</div><div class="sc-bar"><div class="sc-fill" id="r-sa-b" style="width:0%"></div></div></div>
+      </div>
+      <table class="rtable" id="r-table"></table>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 03 · Perfil do Avaliado</div>
+      <div class="rpt-sec-title">Leitura deste momento</div>
+      <div class="perfil-box">
+        <div class="perfil-box-label">Perfil identificado nesta aplicação</div>
+        <div class="perfil-box-title" id="r-nt">—</div>
+        <div class="perfil-box-text" id="r-ntx">—</div>
+      </div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 04 · Conhecimentos</div>
+      <div class="rpt-sec-title">Análise das 5 Competências de Conhecimento</div>
+      <div id="r-det-c"></div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 05 · Habilidades</div>
+      <div class="rpt-sec-title">Análise das 7 Competências de Habilidade</div>
+      <div id="r-det-h"></div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 06 · Atitudes</div>
+      <div class="rpt-sec-title">Análise das 6 Competências de Atitude</div>
+      <div id="r-det-a"></div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 07 · Comportamento Declarado</div>
+      <div class="rpt-sec-title">O que o aluno escolheu em cada situação</div>
+      <p class="note-box">Registro das escolhas desta 2ª aplicação. Compare com a 1ª aplicação para identificar mudanças reais de padrão.</p>
+      <div class="choices-grid" id="r-choices"></div>
+    </div>
+
+    <div class="rpt-sec">
+      <div class="rpt-sec-eye">Seção 08 · Para o Professor</div>
+      <div class="rpt-sec-title">Sinais para a Conversa de Evolução</div>
+      <p class="note-box">Padrões detectados nesta aplicação. Use em conjunto com o resultado da 1ª aplicação para mapear a evolução individual.</p>
+      <div class="pdi-grid" id="r-pdi"></div>
+    </div>
+
+    <div class="rpt-footer">
+      <div class="rpt-footer-l">Gerado em <span id="r-dt2">—</span><br>Disciplina: Liderança e Coaching · Mapeamento CHA — 2ª Aplicação</div>
+      <div class="rpt-footer-r">CHA</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var ans={};
+var KCMAP={c1:'c',c2:'c',c3:'c',c4:'c',c5:'c',h1:'h',h2:'h',h3:'h',h4:'h',h5:'h',h6:'h',h7:'h',a1:'a',a2:'a',a3:'a',a4:'a',a5:'a',a6:'a'};
+var KC=['c1','c2','c3','c4','c5'],KH=['h1','h2','h3','h4','h5','h6','h7'],KA=['a1','a2','a3','a4','a5','a6'];
+var TOTAL=KC.length+KH.length+KA.length;
+var DIM={c:'Conhecimento',h:'Habilidade',a:'Atitude'};
+
+var COMPS={
+  c1:{name:'Autoconhecimento',dim:'C',type:'c',hi:'Consciência clara sobre estados internos. Nomeia emoções com precisão e age por escolha — não por impulso.',md:'Tem algum autoconhecimento, mas ainda reage antes de perceber o que sente em certas situações.',lo:'Opera em modo predominantemente reativo. Autoconhecimento é o primeiro desenvolvimento prioritário.',beh_hi:['Reflete sobre o próprio comportamento com objetividade — sem autopunição nem negação','Converte experiências difíceis em aprendizados concretos','Identifica seus padrões antes que causem impacto no outro'],beh_lo:['Tende a racionalizar ou minimizar reações negativas em vez de analisá-las','A ruminação substitui a reflexão — gira sem chegar a conclusões práticas','Não extrai aprendizado sistemático de situações desconfortáveis']},
+  c2:{name:'Inteligência Emocional',dim:'C',type:'c',hi:'Percebe sinais sutis nos outros e age com sensibilidade antes que o problema escale.',md:'Demonstra empatia nas relações próximas. Com pessoas menos conhecidas, a leitura emocional ainda falha.',lo:'Perde sinais emocionais importantes ao redor. Reage ao comportamento sem conectá-lo ao estado interno do outro.',beh_hi:['Distingue comportamento momentâneo de traço de personalidade do outro','Age com cuidado antes de ser chamado — não espera o problema escalar','Cria abertura para que o outro se expresse sem pressão'],beh_lo:['Interpreta secura ou distância como hostilidade pessoal','Só percebe o estado do outro quando já é explícito demais','Responde ao comportamento sem buscar entender a causa']},
+  c3:{name:'Estilos de Liderança',dim:'C',type:'c',hi:'Adapta o estilo com consciência — lê o contexto e a pessoa antes de escolher como agir.',md:'Tem repertório, mas ainda tende a um estilo dominante independente da situação.',lo:'Ainda não tem clareza sobre como diferentes contextos e perfis pedem abordagens distintas.',beh_hi:['Diferencia abordagem conforme o nível de motivação e experiência de cada pessoa','Não usa o mesmo padrão para todos — adapta com intenção e percepção','Reconhece quando dar direção e quando provocar reflexão'],beh_lo:['Trata perfis diferentes da mesma forma porque é mais fácil do que adaptar','Foca em quem está mais visível (o iniciante) e negligencia quem está desmotivado','Não percebe que o problema do experiente desmotivado é diferente do iniciante perdido']},
+  c4:{name:'Motivação Humana',dim:'C',type:'c',hi:'Usa o que sabe sobre o motor de cada pessoa para criar engajamento genuíno — não genérico.',md:'Reconhece que as pessoas são diferentes, mas ainda usa incentivos padronizados.',lo:'Tende a projetar no outro o que o motivaria — sem considerar que são pessoas diferentes.',beh_hi:['Identifica o que move cada pessoa antes de tentar engajá-la','Adapta o incentivo ao perfil — autonomia para um, reconhecimento para outro','Usa o que sabe sobre motivação intríseca de forma prática'],beh_lo:['Oferece reconhecimento público para quem valoriza autonomia — erra o motor','Usa o que funcionou para si como modelo universal','Não investiga o que move o outro antes de tentar influenciá-lo']},
+  c5:{name:'Ferramentas de Desenvolvimento',dim:'C',type:'c',hi:'Usa perguntas e estrutura de coaching para ajudar o outro a encontrar o próprio caminho.',md:'Quer ajudar genuinamente, mas ainda tende a oferecer respostas em vez de provocar reflexão.',lo:'Ainda não diferencia dar conselho de fazer coaching — entrega soluções em vez de abrir espaço.',beh_hi:['Faz perguntas que provocam clareza em vez de oferecer respostas prontas','Ajuda o outro a mapear o que ele já sabe e o que ainda não vê','Usa os 15 minutos para criar insight, não para transferir informação'],beh_lo:['A resposta é sempre seu próprio percurso — "comigo funcionou assim"','Confunde empatia com solução — acolhe mas não desenvolve','Entrega o diagnóstico em vez de ajudar o outro a chegar nele']},
+  h1:{name:'Comunicação',dim:'H',type:'h',hi:'Equilibra clareza e cuidado — diz o que precisa ser dito sem ferir e sem esconder.',md:'Comunica bem, mas ainda escolhe entre ser direto ou ser empático — como se fossem excludentes.',lo:'Ainda evita conversas difíceis ou as entrega de forma que a mensagem principal se perde.',beh_hi:['Reconhece o esforço genuinamente antes de apontar o problema — não como técnica, como postura','É específico sobre o que não atende — sem generalizar nem diluir','Oferece apoio concreto, não só o retorno — fecha o ciclo da conversa'],beh_lo:['Elogia tanto que o problema desaparece na mensagem','Ou é direto demais e esquece o impacto emocional no outro','Transfere para outros a responsabilidade de dar retornos difíceis']},
+  h2:{name:'Escuta Ativa',dim:'H',type:'h',hi:'Ouve para entender — e sabe que saber a resposta não é razão suficiente para interromper.',md:'Tecnicamente deixa o outro terminar, mas mentalmente já saiu da escuta assim que achou a solução.',lo:'A agenda própria domina — a escuta é espera pela vez de falar, não recepção real.',beh_hi:['Reconhece que contexto adicional pode mudar a solução que parecia óbvia','Pede permissão para compartilhar o que pensou — não impõe','Permanece presente mesmo quando já tem uma resposta na cabeça'],beh_lo:['Interrompe assim que "entendeu" — o restante da fala do outro não importa','Responde tão rápido após o outro terminar que revela que estava aguardando, não ouvindo','A linguagem corporal entrega a impaciência antes das palavras']},
+  h3:{name:'Feedback',dim:'H',type:'h',hi:'Recebe feedbacks difíceis com abertura real — sem se defender, sem fingir que concorda.',md:'Consegue ouvir o feedback e agradecer, mas ainda usa o contexto como explicação defensiva.',lo:'A tendência defensiva prevalece — o outro percebe que o feedback não foi de fato recebido.',beh_hi:['Ouve até o fim sem preparar defesa — presença total antes de resposta','Reconhece o comportamento externo sem precisar explicar o contexto interno imediatamente','Compartilha o contexto como informação, não como justificativa — mantém a responsabilidade']  ,beh_lo:['A defesa vem antes do entendimento — precisa se proteger antes de escutar','Concorda verbalmente mas o ressentimento permanece — não houve abertura real','Usa o contexto pessoal como escudo — o outro percebe e a confiança diminui']},
+  h4:{name:'Gestão de Conflitos',dim:'H',type:'h',hi:'Em conflitos de grupo, age como facilitador — não como árbitro e não como espectador.',md:'Reconhece o problema e tenta ajudar, mas ainda tende a um dos extremos: omissão ou tomada de partido.',lo:'Ainda se esquiva do conflito ou transfere a responsabilidade de resolução para outra instância.',beh_hi:['Entra no conflito com intenção de resolver, não de vencer','Sintetiza as posições de cada lado antes de propor saída — garante que todos se sentiram ouvidos','Mantém o foco no objetivo comum — o prazo, o projeto, o resultado'],beh_lo:['Silêncio em conflito de grupo não é neutralidade — é omissão com consequências','Tomar partido é mais fácil que mediar — mas gera mais polarização','Transferir para uma autoridade superior evita o conflito mas não o resolve']},
+  h5:{name:'Influência',dim:'H',type:'h',hi:'Influencia falando a linguagem de quem precisa ser convencido — não a sua própria.',md:'Prepara argumentos sólidos, mas ainda comunica a partir da própria perspectiva, não da do outro.',lo:'Ainda não domina a diferença entre ter um bom argumento e saber apresentá-lo para quem precisa ouvi-lo.',beh_hi:['Antecipa as objeções antes de apresentar — já chega com resposta para elas','Propõe risco gerenciável: piloto, teste, etapa — reduz a barreira da decisão','Fala o que o outro valoriza, não o que você acha que deveria valorizar'],beh_lo:['Apresenta bem, mas não pensa em quem está apresentando — o argumento é universal, não personalizado','Mais argumentos lógicos depois de uma resistência raramente convencem — aumenta resistência','Espera que a ideia se venda sozinha — influência não acontece por osmose']},
+  h6:{name:'Tomada de Decisão',dim:'H',type:'h',hi:'Decide com clareza mesmo com informações incompletas — define critérios, age e comunica o raciocínio.',md:'Consegue decidir, mas ainda oscila entre paralisia por análise e busca de validação externa.',lo:'Ainda tende a transferir a decisão ou a escolher o caminho mais seguro para evitar o desconforto da incerteza.',beh_hi:['Define qual critério é o mais importante antes de avaliar as opções','Aceita que decisão sem certeza absoluta é normal — age com o que tem','Comunica o raciocínio da decisão — não apenas o resultado'],beh_lo:['Mais dados raramente eliminam a incerteza — são adiamento disfarçado de rigor','Segurança máxima não é critério de decisão — é avoidance','Pedir que outros decidam protege do erro mas elimina a oportunidade de crescer']},
+  h7:{name:'Desenvolvimento de Pessoas',dim:'H',type:'h',hi:'Usa a própria experiência como ponto de partida para perguntas — não como resposta a ser transferida.',md:'Quer genuinamente ajudar, mas ainda entrega o caminho em vez de ajudar o outro a encontrá-lo.',lo:'A solução vem antes da escuta — resolve o problema do outro em vez de ajudá-lo a resolver.',beh_hi:['Usa a própria vivência para criar empatia, não para dar receita','Perguntas antes de respostas — o aprendizado do outro precisa ser construído por ele','Sabe que a solução que funciona para si pode não funcionar para o outro'],beh_lo:['Ensinar como se faz é mais rápido mas retira a oportunidade de descoberta do outro','Contar o próprio percurso pode ajudar, mas não substitui o processo do outro','Deixar o outro com as consequências sem nenhuma orientação não é desenvolvimento — é abandono']},
+  a1:{name:'Responsabilidade',dim:'A',type:'a',hi:'Assume a parte própria com clareza — sem usar o contexto como escudo e sem minimizar.',md:'Reconhece o erro, mas ainda inclui os fatores externos de forma que divide a responsabilidade antes de assumir a própria.',lo:'O contexto externo ocupa mais espaço que a responsabilidade própria — consciente ou não.',beh_hi:['Nomeia especificamente sua parte antes de qualquer contexto externo','Usa o contexto como informação, não como atenuante da própria parte','Já chega com o plano de recuperação — não só com o diagnóstico do que errou'],beh_lo:['Começar pelo externo é uma forma de dividir a culpa antes de assumi-la','O equilíbrio entre os fatores ainda protege mais do que assume','O foco no imprevisto é real — mas quem ouve percebe que há desvio de responsabilidade']},
+  a2:{name:'Proatividade',dim:'A',type:'a',hi:'Tempo livre no trabalho vira capital de contribuição — não para descanso nem para aparência.',md:'Entrega bem e com qualidade, mas ainda não converte o tempo disponível em valor adicional para o coletivo.',lo:'Ainda opera dentro dos limites do que foi pedido — sem a iniciativa de ir além.',beh_hi:['Não espera que alguém indique o que fazer com o tempo que sobra','Converte capacidade ociosa em apoio ao que está parado ou atrasado','A contribuição espontânea é mais valiosa do que a entrega no prazo']  ,beh_lo:['Entregar adiantado sem oferecer mais é proatividade pela metade','Descansar depois de entregar é humano — mas num contexto de trabalho, é uma escolha de impacto','Não aparecer para ajudar quando há capacidade disponível é uma oportunidade perdida de construir confiança']},
+  a3:{name:'Resiliência',dim:'A',type:'a',hi:'Rejeição vira insumo — busca entendimento, refina e define quando voltar com mais força.',md:'Consegue se recuperar, mas a reação inicial ainda drena mais energia do que a situação exige.',lo:'Rejeição ainda é percebida como sinal de que algo não vale — o esforço seguinte fica comprometido.',beh_hi:['Pede feedback ativo após rejeição — não aceita "não é o momento" como resposta final','Refina, guarda e define quando voltar — rejeição é adiamento, não encerramento','O projeto continua; a energia não se perde com o revés'],beh_lo:['Desânimo prolongado consome mais do que o evento que o causou','Guardar a proposta passivamente é diferente de refiná-la ativamente','Interpretar rejeição como evidência de que a ideia era ruim é a maior perda']},
+  a4:{name:'Empatia e Coletivo',dim:'A',type:'a',hi:'Reconhecimento público é uma oportunidade de visibilizar quem ficou nos bastidores — não apenas de aceitar o crédito.',md:'Agradece e depois reconhece — a ordem importa, e fazer em particular é diferente de fazer em público.',lo:'Ainda prioriza o crédito individual — mesmo quando o resultado foi coletivo.',beh_hi:['Nomeia os colegas no momento em que recebe o reconhecimento — não depois, em separado','Entende que compartilhar o crédito aumenta, não diminui, sua liderança','A generosidade pública com o time é uma das formas mais poderosas de construir confiança'],beh_lo:['Reconhecer depois, em particular, é diferente de reconhecer na frente de quem importava ser reconhecido','Aceitar o crédito pela coordenação não é errado — mas também não é suficiente','Silêncio na hora do reconhecimento coletivo é escolha — e o time percebe']},
+  a5:{name:'Ética e Consistência',dim:'A',type:'a',hi:'Age coerentemente com o que acredita mesmo quando é desconfortável — e sem precisar que outros aprovem.',md:'Reconhece que a situação é errada, mas ainda evita o confronto direto — fica no meio termo.',lo:'A harmonia social ainda pesa mais do que a consistência com os próprios valores.',beh_hi:['Nomeia o desconforto com a situação sem atacar quem está participando','Propõe saída respeitosa — não é julgamento, é posicionamento','Age consistentemente independente de quem está vendo ou aprovando'],beh_lo:['Mudar de assunto resolve no curto prazo mas não é posicionamento — e pode parecer conivência','Participar para não criar clima é escolher harmonia em detrimento de integridade','Ficar calado porque "não é seu papel" é uma justificativa para inconsistência']},
+  a6:{name:'Mentalidade de Crescimento',dim:'A',type:'a',hi:'Aceita desafios fora da zona de conforto com preparação e abertura para o erro como parte do processo.',md:'Aceita, mas o medo de errar ainda domina mais do que a curiosidade pelo aprendizado.',lo:'Ainda escolhe a zona de conforto ou prepara defesas antes de tentar — o crescimento fica condicionado à segurança.',beh_hi:['Interpreta desconforto como sinal de crescimento — não como ameaça','Se prepara bem e pede ajuda quando precisa — não é arrogância nem passividade','O erro possível não contamina o esforço presente'],beh_lo:['Recusar o novo para proteger a imagem é a forma mais cara de evitar o erro','Aceitar com ansiedade dominante revela que o foco ainda é não errar, não aprender','Preparar justificativas antes de tentar é autoproteção — e o outro percebe antes de você']  }
+};
+
+var QTXT={
+  c1:'Reunião que não foi bem — o que fazer com isso',
+  c2:'Colega seco com todos por dias — como interpretar',
+  c3:'Experiente desmotivado + iniciante engajado na mesma tarefa',
+  c4:'Engajar colega que valoriza autonomia em tarefa chata',
+  c5:'Colega insatisfeito com crescimento — 15 minutos para ajudar',
+  h1:'Dizer a colega dedicado que o trabalho precisa ser refeito',
+  h2:'Perceber a solução no meio da fala do outro',
+  h3:'Receber feedback com o qual você discorda',
+  h4:'Dois colegas em conflito acalorado — prazo próximo',
+  h5:'Propor mudança de processo para gestor cético',
+  h6:'Decidir entre opção segura e arriscada com informações incompletas',
+  h7:'Colega repetindo erro que você já cometeu antes',
+  a1:'Projeto atrasado — parte sua, parte imprevisto externo',
+  a2:'Terminar o trabalho antes do prazo — o que fazer',
+  a3:'Proposta rejeitada sem feedback detalhado',
+  a4:'Ser reconhecido por resultado que foi coletivo',
+  a5:'Roda de conversa falando mal de colega ausente',
+  a6:'Oportunidade de liderar algo fora da zona de conforto'
+};
+
+var OTXT={
+  c1:{A:'Reconheço mas prefiro não ficar analisando',B:'Identifico o que me tirou do eixo e converto em aprendizado',C:'Rumino muito mas sem conclusão prática',D:'Acho que foi normal — não vale gastar energia'},
+  c2:{A:'Acho que é mal-educação e reajo da mesma forma',B:'Percebo que não é pessoal e busco um momento para perguntar se está bem',C:'Noto mas prefiro não me envolver',D:'Não percebo nada até alguém me contar'},
+  c3:{A:'Trato os dois da mesma forma — explico tudo do zero',B:'Foco no iniciante e deixo o experiente tocar sozinho',C:'Abordagem diferente para cada perfil e motivação',D:'Deixo os dois se virarem'},
+  c4:{A:'Digo que vai ser ótimo para o currículo e para o gestor valorizá-lo',B:'Explico a importância e peço colaboração',C:'Dou liberdade de método e prazo — autonomia é o motor dele',D:'Ofereço reconhecimento público'},
+  c5:{A:'Faço perguntas para clarear o que está nublado',B:'Compartilho o que funcionou para mim e sugiro cursos',C:'Digo que entendo e que ele deve falar com o gestor',D:'Digo que é normal e que melhora com o tempo'},
+  h1:{A:'Elogio muito o esforço e deixo no ar que precisa de ajustes',B:'Digo direto que precisará ser refeito e explico os motivos',C:'Reconheço o esforço, explico o que não atende e ofereço ajuda',D:'Peço a outra pessoa para dar esse retorno'},
+  h2:{A:'Interrompo educadamente e já apresento a solução',B:'Deixo terminar — contexto adicional pode mudar a solução',C:'Ouço até o fim mas já estava formulando a resposta',D:'Fico impaciente visualmente'},
+  h3:{A:'Explico imediatamente o contexto — o feedback não foi justo',B:'Ouço, agradeço e depois explico brevemente o contexto',C:'Ouço até o fim, reconheço o comportamento e compartilho o contexto como informação',D:'Concordo na hora mas fico ressentido'},
+  h4:{A:'Fico em silêncio — não fui chamado',B:'Tomo partido de quem acho que está certo',C:'Pauso, sintetizo as posições e proponho abordagem que incorpora os dois',D:'Sugiro que levem para o professor ou responsável decidir'},
+  h5:{A:'Preparo apresentação com benefícios e espero convencer',B:'Busco dados, proponho piloto e antecipo as objeções dele',C:'Comento informalmente e espero que a ideia ganhe tração',D:'Apresento e, se resistir, insisto com mais argumentos lógicos'},
+  h6:{A:'Escolho a opção A — em dúvida, o seguro é melhor',B:'Peço mais tempo para levantar mais dados',C:'Defino critério, avalio risco com o que tenho, decido e comunico o raciocínio',D:'Apresento as duas para quem tem mais experiência e peço que decidam'},
+  h7:{A:'Mostro como se faz — mais rápido e aprende vendo',B:'Conto minha experiência, pergunto o que já tentou e ajudo com perguntas',C:'Explico o que aprendi e dou o passo a passo',D:'Não me envolvo — precisa aprender com as próprias consequências'},
+  a1:{A:'Explico os imprevistos externos — são os fatores mais relevantes',B:'Assumo minha parte claramente, contextualizo o externo e apresento plano de recuperação',C:'Falo dos dois fatores de forma equilibrada',D:'Foco no imprevisto — minha parte era menor'},
+  a2:{A:'Entrego no prazo — não quero parecer que estava sobrando tempo',B:'Reviso e entrego antes do prazo',C:'Entrego adiantado e ofereço ajuda em algo parado',D:'Uso o tempo para descansar — mereci'},
+  a3:{A:'Fico desanimado por um bom tempo',B:'Fico chateado alguns dias mas retomo e guardo para outro momento',C:'Peço feedback detalhado, refino e defino quando voltar',D:'Abandono — se não aprovaram, provavelmente não era boa'},
+  a4:{A:'Agradeço e nomeio imediatamente os colegas que foram fundamentais',B:'Aceito na reunião e agradeço os colegas em particular depois',C:'Aceito — coordenei o projeto, faz sentido meu nome ser destacado',D:'Aceito sem comentar — o gestor quis reconhecer assim'},
+  a5:{A:'Participo — é social e não quero criar clima',B:'Fico em silêncio e mudo de assunto quando há abertura',C:'Digo que prefiro não falar de quem não está presente e proponho mudar de assunto',D:'Fico calado — não é meu papel julgar como os outros conversam'},
+  a6:{A:'Recuso — prefiro me destacar no que já faço bem',B:'Aceito mas a preocupação de errar domina',C:'Aceito consciente do risco — me preparo e trato erro como parte do processo',D:'Aceito mas já penso em justificativas caso não vá bem'}
+};
+
+function pick(key,opt,score,el){
+  ans[key]={opt:opt,score:score};
+  var card=document.getElementById('qc-'+key);
+  var opts=card.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++) opts[i].className='opt';
+  el.classList.add('sel-'+KCMAP[key]);
+  card.classList.add('answered');
+  var done=Object.keys(ans).length;
+  document.getElementById('prog').style.width=(done/TOTAL*100)+'%';
+}
+
+function lv(s){return s>=4?'hi':s>=3?'md':'lo';}
+function lvL(s){return s>=4?'Avançado':s>=3?'Intermediário':'Em Desenvolvimento';}
+function gv(id,def){var e=document.getElementById(id);return e?(e.value.trim()||def):def;}
+
+function gerar(){
+  var nome=gv('f-nome','');
+  var mat=gv('f-matricula','');
+  if(!nome||!mat){showErr();return;}
+  var allK=KC.concat(KH,KA);
+  for(var i=0;i<allK.length;i++){if(!ans[allK[i]]){showErr();return;}}
+  document.getElementById('err').style.display='none';
+
+  var sC=0,sH=0,sA=0;
+  for(var i=0;i<KC.length;i++) sC+=ans[KC[i]].score;
+  for(var i=0;i<KH.length;i++) sH+=ans[KH[i]].score;
+  for(var i=0;i<KA.length;i++) sA+=ans[KA[i]].score;
+
+  var dt=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('r-nome').textContent=nome;
+  document.getElementById('r-data').textContent='2ª Aplicação — Diagnóstico gerado em '+dt;
+  document.getElementById('r-dt2').textContent=dt;
+  document.getElementById('r-matricula').textContent=gv('f-matricula','Não informada');
+  document.getElementById('r-curso').textContent=gv('f-curso','Não informado');
+  document.getElementById('r-professor').textContent=gv('f-professor','Não informado');
+  document.getElementById('r-sc-mini').textContent=sC;
+  document.getElementById('r-sh-mini').textContent=sH;
+  document.getElementById('r-sa-mini').textContent=sA;
+  document.getElementById('r-sc').textContent=sC;
+  document.getElementById('r-sh').textContent=sH;
+  document.getElementById('r-sa').textContent=sA;
+  document.getElementById('r-sc-b').style.width=(sC/25*100)+'%';
+  document.getElementById('r-sh-b').style.width=(sH/35*100)+'%';
+  document.getElementById('r-sa-b').style.width=(sA/30*100)+'%';
+
+  var tHead='<tr><th>Competência</th><th>Dim.</th><th style="width:160px">Nível</th><th></th><th></th></tr>';
+  var tRows='';
+  for(var i=0;i<allK.length;i++){
+    var k=allK[i];var c=COMPS[k];var s=ans[k].score;
+    tRows+='<tr><td><div class="rt-name">'+c.name+'</div></td><td><div class="rt-dim">'+c.dim+'</div></td><td class="rt-bar-cell"><div class="rt-bar"><div class="rt-fill '+c.type+'" style="width:'+(s/5*100)+'%"></div></div></td><td class="rt-score">'+s+'/5</td><td><span class="rt-lv '+lv(s)+'">'+lvL(s)+'</span></td></tr>';
+  }
+  document.getElementById('r-table').innerHTML=tHead+tRows;
+
+  var avgC=sC/5,avgH=sH/7,avgA=sA/6;
+  var nt,ntx;
+  if(avgA>=4&&avgH>=4&&avgC>=4){nt='Perfil Integrado — Evolução Consistente nas Três Dimensões';ntx='As escolhas desta 2ª aplicação indicam que '+nome+' avançou de forma equilibrada em conhecimento, habilidade e atitude. As situações desta etapa eram mais nuançadas — e as respostas revelam alguém que já opera com mais consciência e intencionalidade. O PDI pode agora focar em ampliar o raio de influência: como esse profissional pode contribuir para o desenvolvimento de outros.';}
+  else if(avgA>=4&&avgH>=4&&avgC<3){nt='Ação Forte, Base Teórica a Aprofundar';ntx=nome+' demonstra atitude sólida e habilidades interpessoais desenvolvidas — age bem nas situações práticas. A lacuna está no repertório teórico: ainda faltam modelos, ferramentas e estrutura conceitual que sustentem e ampliem o que já funciona na prática. O PDI deve direcionar estudo intencional das dimensões de conhecimento.';}
+  else if(avgC>=4&&avgA<3){nt='Conhecimento Sólido, Atitude Ainda em Desenvolvimento';ntx=nome+' demonstra clareza teórica nas situações de conhecimento — sabe o que deveria ser feito. No entanto, as situações de atitude revelam que esse saber ainda não se traduz em comportamento consistente. A distância entre o que se sabe e o que se faz é o principal ponto de trabalho no PDI.';}
+  else if(avgA>=4){nt='Atitude Como Âncora — Repertório em Expansão';ntx='As escolhas de '+nome+' revelam uma base atitudinal sólida: assume responsabilidade, age com iniciativa, enfrenta desconforto com maturidade. Essa fundação é o diferencial mais difícil de desenvolver — e já está presente. O caminho agora é expandir o repertório de habilidades e conhecimentos que potencializam essa postura.';}
+  else if(avgH>=4){nt='Habilidade Técnica Desenvolvida — Consistência Atitudinal a Fortalecer';ntx=nome+' demonstra boas habilidades interpessoais nas situações práticas desta aplicação. O ponto de atenção está nas situações de atitude — onde o comportamento ainda é mais instável ou mais orientado para autoproteção do que para impacto coletivo. O PDI deve trabalhar a consistência entre intenção e ação.';}
+  else{nt='Perfil em Desenvolvimento — Movimento Identificado';ntx='Esta 2ª aplicação de '+nome+' registra um momento de desenvolvimento ativo. Há competências que já funcionam como âncora e outras onde o padrão ainda está sendo construído. O valor deste diagnóstico está em comparar com a 1ª aplicação: onde houve avanço? Onde o padrão se manteve? Essas respostas vão orientar a próxima etapa do PDI.';}
+  document.getElementById('r-nt').textContent=nt;
+  document.getElementById('r-ntx').textContent=ntx;
+
+  var sorted=[];
+  for(var i=0;i<allK.length;i++) sorted.push({k:allK[i],s:ans[allK[i]].score});
+  sorted.sort(function(a,b){return b.s-a.s;});
+
+  var fHtml='',dHtml='';
+  for(var i=0;i<5;i++){
+    var x=sorted[i];var c=COMPS[x.k];var first=c[lv(x.s)].split('.')[0];
+    fHtml+='<div class="resumo-item"><div class="resumo-item-score">'+x.s+'</div><div><div class="resumo-item-name">'+c.name+'</div><div class="resumo-item-tag">'+DIM[c.type]+' · '+lvL(x.s)+'</div><div class="resumo-item-desc">'+first+'.</div></div></div>';
+  }
+  for(var i=sorted.length-1;i>=sorted.length-5;i--){
+    var x=sorted[i];var c=COMPS[x.k];var first=c[lv(x.s)].split('.')[0];
+    dHtml='<div class="resumo-item"><div class="resumo-item-score">'+x.s+'</div><div><div class="resumo-item-name">'+c.name+'</div><div class="resumo-item-tag">'+DIM[c.type]+' · '+lvL(x.s)+'</div><div class="resumo-item-desc">'+first+'.</div></div></div>'+dHtml;
+  }
+  document.getElementById('r-fortes').innerHTML=fHtml;
+  document.getElementById('r-desenvolver').innerHTML=dHtml;
+
+  function buildDet(keys,cid){
+    var html='';
+    for(var i=0;i<keys.length;i++){
+      var k=keys[i];var c=COMPS[k];var s=ans[k].score;
+      var behs=s>=3?c.beh_hi:c.beh_lo;
+      var behL=s>=4?'Comportamentos que já demonstra':s===3?'Comportamentos em consolidação':'Comportamentos que precisa desenvolver';
+      var behHtml='';
+      for(var j=0;j<behs.length;j++) behHtml+='<div class="beh-row '+c.type+'">'+behs[j]+'</div>';
+      html+='<div class="det-card"><div class="det-head"><div class="det-left"><div class="det-dot '+c.type+'"></div><div class="det-name">'+c.name+'</div></div><span class="det-badge '+lv(s)+'">'+s+'/5 · '+lvL(s)+'</span></div><div class="det-body"><div class="det-analise">'+c[lv(s)]+'</div><div class="det-beh"><div class="det-beh-lbl">'+behL+'</div>'+behHtml+'</div></div></div>';
+    }
+    document.getElementById(cid).innerHTML=html;
+  }
+  buildDet(KC,'r-det-c');buildDet(KH,'r-det-h');buildDet(KA,'r-det-a');
+
+  var choicesHtml='';
+  for(var i=0;i<allK.length;i++){
+    var k=allK[i];var c=COMPS[k];var a=ans[k];var s=a.score;
+    var bc=s>=4?'#0A4040':s<=2?'#C04050':'#C8960A';
+    choicesHtml+='<div class="choice-item" style="border-color:'+bc+'"><div class="choice-dim '+c.type+'">'+DIM[c.type]+' · '+c.name+'</div><div class="choice-comp">'+QTXT[k]+'</div><div class="choice-resp">Opção '+a.opt+' ('+s+'/5): '+OTXT[k][a.opt]+'</div></div>';
+  }
+  document.getElementById('r-choices').innerHTML=choicesHtml;
+
+  var sigs=[];
+  for(var i=0;i<allK.length;i++){
+    var k=allK[i];var c=COMPS[k];var s=ans[k].score;
+    if(s<=2) sigs.push({icon:'🔴',title:'Atenção: '+c.name,text:'Nota '+s+'/5. As escolhas revelam fragilidade persistente. Compare com a 1ª aplicação: houve avanço?',dim:'Dimensão '+DIM[c.type]});
+    else if(s===5) sigs.push({icon:'⭐',title:'Força consolidada: '+c.name,text:'Nota 5/5 nesta aplicação. Explore como usar essa competência para desenvolver outros.',dim:'Dimensão '+DIM[c.type]});
+  }
+  if(avgA-avgC>1.5) sigs.push({icon:'🔶',title:'Atitude à Frente do Conhecimento',text:'A postura é boa, mas falta base teórica. O PDI deve incluir estudo intencional de modelos e ferramentas.',dim:'Padrão CHA'});
+  if(avgC-avgA>1.5) sigs.push({icon:'🔶',title:'Conhecimento à Frente da Atitude',text:'O saber ainda não virou comportamento consistente. PDI deve criar exposição prática e reflexão sistemática.',dim:'Padrão CHA'});
+  if(avgH-avgA>1.5) sigs.push({icon:'🔶',title:'Habilidade à Frente da Consistência',text:'As ferramentas funcionam, mas as atitudes ainda oscilam. PDI deve fortalecer a base de caráter e mentalidade.',dim:'Padrão CHA'});
+  if(sigs.length===0) sigs.push({icon:'✅',title:'Sem desequilíbrios críticos nesta aplicação',text:'Perfil equilibrado. Compare com a 1ª aplicação para identificar onde houve maior avanço e onde o padrão se manteve.',dim:'Padrão CHA'});
+
+  var pdiHtml='';
+  var max=sigs.length>6?6:sigs.length;
+  for(var i=0;i<max;i++) pdiHtml+='<div class="pdi-card"><div class="pdi-icon">'+sigs[i].icon+'</div><div class="pdi-title">'+sigs[i].title+'</div><div class="pdi-text">'+sigs[i].text+'</div><div class="pdi-dim">'+sigs[i].dim+'</div></div>';
+  document.getElementById('r-pdi').innerHTML=pdiHtml;
+
+  document.getElementById('form-view').style.display='none';
+  document.getElementById('report-view').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function voltar(){
+  document.getElementById('form-view').style.display='block';
+  document.getElementById('report-view').style.display='none';
+  window.scrollTo(0,0);
+}
+function showErr(){var e=document.getElementById('err');e.style.display='block';e.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
